@@ -23,7 +23,7 @@ export function useWebSocket<T = unknown>({
     const [connectionState, setConnectionState] = useState<ConnectionState>('disconnected');
     const wsRef = useRef<WebSocket | null>(null);
     const reconnectAttemptsRef = useRef(0);
-    const reconnectTimeoutRef = useRef<NodeJS.Timeout | undefined>();
+    const reconnectTimeoutRef = useRef<NodeJS.Timeout | undefined>(undefined);
 
     const connect = useCallback(() => {
         try {

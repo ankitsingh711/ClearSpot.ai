@@ -12,7 +12,7 @@ export const queryClient = new QueryClient({
 
             // Retry configuration
             retry: (failureCount, error) => {
-                const apiError = error as ApiError;
+                const apiError = error as unknown as ApiError;
 
                 // Don't retry on client errors
                 if (apiError.type === 'client' || apiError.type === 'auth') {
@@ -32,7 +32,7 @@ export const queryClient = new QueryClient({
         mutations: {
             // Retry mutations once on network errors only
             retry: (failureCount, error) => {
-                const apiError = error as ApiError;
+                const apiError = error as unknown as ApiError;
                 return failureCount < 1 && apiError.type === 'network';
             },
         },
